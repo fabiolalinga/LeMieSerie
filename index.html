@@ -41,6 +41,11 @@ footer{color:#777;font-size:12px;margin-top:35px;border-top:1px solid var(--line
 @media(max-width:420px){.toolbar{grid-template-columns:1fr}.toolbar input{grid-column:auto}.grid{grid-template-columns:repeat(3,minmax(0,1fr))}}
 </style>
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
+
+<meta name="theme-color" content="#101010">
+<link rel="manifest" href="./manifest.json">
+<link rel="icon" type="image/png" sizes="192x192" href="./icons/icon-192.png">
+<link rel="apple-touch-icon" href="./icons/icon-192.png">
 </head>
 <body>
 <header><div class="headrow"><div><div class="brand"><span>MY</span> SERIES</div><div class="sub" id="subtitle">La tua videoteca personale · catalogo aggiornabile da Excel</div></div><div class="headactions"><button id="importExcel" class="primary">↻ AGGIORNA DA EXCEL</button><button id="backupBtn" class="secondary">⬇ BACKUP COMPLETO</button><button id="restoreBtn" class="secondary">⬆ RIPRISTINA BACKUP</button><button id="exportXlsx" class="secondary">⇩ ESPORTA EXCEL</button><input id="excelFile" type="file" accept=".xlsx,.xls" hidden><input id="backupFile" type="file" accept=".json,application/json" hidden></div></div></header>
@@ -469,5 +474,13 @@ if(location.hash==='#aggiorna'){setTimeout(()=>$('excelFile').click(),350)}
  }
  restoreSession();
 })();
+</script>
+
+<script>
+if ('serviceWorker' in navigator) {
+  window.addEventListener('load', function () {
+    navigator.serviceWorker.register('./service-worker.js').catch(function (err) { console.warn('MY SERIES: service worker non registrato', err); });
+  });
+}
 </script>
 </body></html>

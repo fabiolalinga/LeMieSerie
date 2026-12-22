@@ -1,0 +1,9 @@
+MY SERIES – PACCHETTO PWA
+
+Carica TUTTI i contenuti di questa cartella nella radice del repository GitHub Pages LeMieSerie, mantenendo la cartella icons.
+File necessari: index.html, manifest.json, service-worker.js, icons/icon-192.png, icons/icon-512.png.
+
+Il pacchetto è configurato per https://fabiolalinga.github.io/LeMieSerie/ .
+Il catalogo e il collegamento Supabase del file HTML originale sono stati mantenuti. La sincronizzazione cloud resta manuale tramite i pulsanti già presenti.
+
+Dopo il caricamento attendi la pubblicazione GitHub Pages, poi apri il sito con Chrome sul telefono e usa ⋮ > Installa app.
